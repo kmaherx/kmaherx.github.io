@@ -23,7 +23,7 @@ _styles: |
 
 <div class="ss-note" markdown="1">
 <div class="ss-kicker">Unlisted working note · December 2026</div>
-Results on Llama-3.1-8B (base and Instruct). Other models are being run with the same tests. Every output quoted here is the model's greedy (deterministic) reply, so any difference from the original comes from the push alone.
+Results on seven models: Llama-3.1-8B, Qwen2.5-7B and OLMo-2-7B (base and Instruct) and Mistral-7B base. The detailed examples are from Llama; the explorer at the end covers every model. Every output quoted here is the model's greedy (deterministic) reply, so any difference from the original comes from the push alone.
 </div>
 
 A language model reads each word of a prompt as a vector: a row of its input embedding matrix. Those vectors live in a space of several thousand dimensions. This note asks a simple question: **if we nudge one word's vector in some direction, what changes in what the model reads?**
@@ -91,10 +91,34 @@ None of this is visible in the geometry of the embedding matrix itself. In every
 
 ## Across models
 
-<span class="ss-pending">Pending: Mistral-7B, OLMo-2-7B and Qwen2.5-7B, base and Instruct</span>
+I ran the same repeat-the-word test on five more models, with the top six gradient eigenvectors of each. A word counts as reading *absent* when, asked to repeat it, the model gives an example word ("apple", "house") or the probe's own wording ("Repeat after me:", "Repeat", "Exactly") instead. Unpushed, this happens for 0 of 160 words (3 on Qwen2.5 Instruct); random pushes stay at 0 to 6 at every strength.
+
+<div class="ss-table" markdown="1">
+
+| Model | Direction that switches the word off | Probe: reads absent (of 160) | Original prompts: reply closer to word-deleted (of 120) | Median KL to original |
+|---|---|---|---|---|
+| Llama-3.1-8B base | eigenvector 2, $s=-0.4$ | 152 | 77 | 0.05 |
+| Llama-3.1-8B Instruct | eigenvector 2, $s=-0.6$ | 121 | 79 | 0.06 |
+| Mistral-7B base | eigenvector 6, $s=-0.6$ | 139 | 75 | 0.02 |
+| Qwen2.5-7B base | eigenvector 5, $s=-0.6$ | 147 | 79 | 0.08 |
+| Qwen2.5-7B Instruct | several (dial, eigenvectors 1 and 3, both signs) | 122 to 151 | 74 to 94 | about 0.1 |
+| OLMo-2-7B base | none | at most 7 | at most 46 | 0.01 to 0.03 |
+| OLMo-2-7B Instruct | none | at most 6 | at most 46 | 0.01 to 0.03 |
+
+</div>
+
+Four of the five model families have a direction that switches a word off with very little other damage, but it is never in the same place in the ranking: eigenvector 2 in Llama, 6 in Mistral, 5 in Qwen base. It has to be found by what it does, not by its rank. Mistral's is the cleanest: the model answers "apple" for 141 of 160 words, while short function words such as *the* and *with* still come through. In Qwen2.5 Instruct the effect is spread over several directions. OLMo-2 is the exception: within a push as long as the word itself, no direction erases a word, and the answers stay the word or a capitalized form of it.
+
+## Explore the results
+
+Pick a model, a direction and a strength. **Repeat the word** lists what the model says when asked to repeat each of the 160 pushed words (tap a row for its prompt). **One prompt** shows the original reply, the reply with the word deleted, and the pushed reply; full pushed replies exist for Llama's 30 most deletion-sensitive words (marked ★), and every other word shows the divergence scores. Directions marked *word off* make at least 100 of 160 words read as absent while the replies stay intact.
+
+<link rel="stylesheet" href="{{ '/assets/figures/soft-space-a7c999/explorer.css' | relative_url | bust_file_cache }}">
+<div id="ss-explorer" data-base="{{ '/assets/figures/soft-space-a7c999/data' | relative_url }}"><p class="ss-pending">Loading explorer…</p></div>
+<script src="{{ '/assets/figures/soft-space-a7c999/explorer.js' | relative_url | bust_file_cache }}" defer></script>
 
 ## Caveats
 
-- Two models so far, one repeat prompt per model.
+- One repeat prompt per model, one prompt set, pushes up to the length of the word.
 - The readings in the right-hand column are my interpretation of samples. The counts were fixed by rules written before looking.
 - The eigenvectors are computed separately for each model, so "eigenvector 2" in another model is a different vector and may not play the same role.

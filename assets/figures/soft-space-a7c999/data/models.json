@@ -1,0 +1,37 @@
+[
+ {
+  "name": "llama31-8b-base",
+  "label": "Llama-3.1-8B base",
+  "replies": true
+ },
+ {
+  "name": "llama31-8b",
+  "label": "Llama-3.1-8B Instruct",
+  "replies": true
+ },
+ {
+  "name": "mistral-7b-base",
+  "label": "Mistral-7B base",
+  "replies": false
+ },
+ {
+  "name": "qwen25-7b-base",
+  "label": "Qwen2.5-7B base",
+  "replies": false
+ },
+ {
+  "name": "qwen25-7b",
+  "label": "Qwen2.5-7B Instruct",
+  "replies": false
+ },
+ {
+  "name": "olmo2-7b-base",
+  "label": "OLMo-2-7B base",
+  "replies": false
+ },
+ {
+  "name": "olmo2-7b",
+  "label": "OLMo-2-7B Instruct",
+  "replies": false
+ }
+]

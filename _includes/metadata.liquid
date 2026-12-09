@@ -20,6 +20,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
+{% if page.unlisted %}
+  <!-- Unlisted page: reachable by its path, but asks search engines not to index it or follow its links -->
+  <meta name="robots" content="noindex, nofollow">
+{% endif %}
 <title>
   {% if site.title == 'blank' %}
     {% capture title %}{{ author_name }}{% endcapture %}

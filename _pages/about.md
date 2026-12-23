@@ -115,7 +115,7 @@ html[data-theme="dark"] .sound-toggle:hover { color: var(--global-theme-color); 
 </style>
 
 <div class="about-toggle">
-<a href="#" id="theme-toggle" onclick="
+<a href="#" id="theme-toggle" title="Toggle dark mode" onclick="
   var html = document.documentElement;
   html.classList.remove('transition');
   var current = html.getAttribute('data-theme');
@@ -124,7 +124,7 @@ html[data-theme="dark"] .sound-toggle:hover { color: var(--global-theme-color); 
   html.setAttribute('data-theme-setting', next);
   localStorage.setItem('theme', next);
   return false;
-"><i class="fa-solid fa-circle-half-stroke"></i></a>
+">{% include theme_icon.liquid %}</a>
 </div>
 
 <div class="about-blurb">

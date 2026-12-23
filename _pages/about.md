@@ -128,7 +128,7 @@ html[data-theme="dark"] .sound-toggle:hover { color: var(--global-theme-color); 
 </div>
 
 <div class="about-blurb">
-Multi-agent systems, interpretability, and biology
+Agents, evals, and biology
 </div>
 
 <div class="about-section">

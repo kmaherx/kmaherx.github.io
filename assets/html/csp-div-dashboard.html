@@ -90,6 +90,8 @@
               display: inline-flex; align-items: center; }
   .theme-toggle:hover { color: var(--text-strong); }
   .theme-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle .only-dark, html[data-theme="dark"] .theme-toggle .only-light { display: none; }
+  html[data-theme="dark"] .theme-toggle .only-dark { display: block; }
   /* Home + theme grouped tightly so the icons read as a pair. */
   .topbar-icons { display: flex; align-items: center; gap: 14px; }
   .home-link { color: var(--text-medium); text-decoration: none;
@@ -277,9 +279,8 @@
           </svg>
         </a>
         <a class="theme-toggle" id="theme-toggle" href="#" aria-label="Toggle theme">
-          <svg viewBox="0 0 512 512" aria-hidden="true">
-            <path d="M448 256c0-106-86-192-192-192L256 448c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z" fill="currentColor"/>
-          </svg>
+          <svg class="only-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="only-dark" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" stroke="none"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.75 1.75M17.65 17.65l1.75 1.75M4.6 19.4l1.75-1.75M17.65 6.35l1.75-1.75"/></svg>
         </a>
       </div>
       <div class="topbar-actions">
